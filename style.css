@@ -1,0 +1,140 @@
+/* ==========================================
+   style.css
+   Tampilan aplikasi parkir mobil
+   ========================================== */
+
+:root {
+    --aspal: #2b2d31;   /* warna teks utama, seperti aspal */
+    --marka: #f2c230;   /* kuning marka jalan */
+    --abu: #6b6f76;     /* teks pelengkap */
+    --garis: #d9dbe0;   /* garis dan border */
+    --latar: #f4f5f7;   /* latar halaman */
+    --putih: #ffffff;
+    --hijau: #2e9e5b;
+    --merah: #c0392b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--latar);
+    color: var(--aspal);
+    line-height: 1.5;
+}
+
+/* ---------- Header ---------- */
+.atas {
+    background: var(--aspal);
+    color: var(--putih);
+    padding: 20px 24px;
+    border-bottom: 6px dashed var(--marka);
+}
+.atas h1 { margin: 0 0 6px; font-size: 1.6rem; }
+.ringkas { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.ringkas b { color: var(--marka); }
+
+/* ---------- Isi halaman ---------- */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+}
+
+.panel {
+    background: var(--putih);
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+}
+.panel h2 { margin: 0 0 14px; font-size: 1.15rem; }
+
+/* ---------- Pesan ---------- */
+.pesan {
+    background: var(--putih);
+    border: 1px solid var(--garis);
+    border-left: 4px solid var(--hijau);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 0 0 16px;
+}
+.pesan.gagal { border-left-color: var(--merah); }
+
+/* ---------- Form ---------- */
+.form-masuk {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.9rem;
+    color: var(--abu);
+}
+input[type="text"] {
+    padding: 10px;
+    border: 1px solid var(--garis);
+    border-radius: 6px;
+    font: inherit;
+    color: var(--aspal);
+}
+input[type="text"]:focus { outline: 2px solid var(--marka); border-color: var(--marka); }
+input[name="plat"] { text-transform: uppercase; letter-spacing: 0.08em; }
+.tarif { margin: 12px 0 0; font-size: 0.9rem; color: var(--abu); }
+
+/* ---------- Tombol ---------- */
+button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--marka);
+    color: var(--aspal);
+}
+button:hover { filter: brightness(0.95); }
+button:disabled { background: var(--garis); cursor: not-allowed; }
+button.hapus { background: transparent; border: 1px solid var(--garis); font-weight: 400; }
+
+/* ---------- Denah slot (hasil perulangan for) ---------- */
+.denah {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 6px;
+}
+.slot {
+    padding: 8px 0;
+    text-align: center;
+    font-size: 0.85rem;
+    border: 1px dashed var(--garis);
+    border-radius: 4px;
+    color: var(--abu);
+}
+.slot.terisi {
+    background: var(--aspal);
+    color: var(--marka);
+    border-style: solid;
+    border-color: var(--aspal);
+    font-weight: 700;
+}
+
+/* ---------- Tabel (hasil perulangan foreach) ---------- */
+.tabel-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--garis);
+    text-align: left;
+    white-space: nowrap;
+}
+th { color: var(--abu); font-weight: 600; }
+td.kosong { text-align: center; color: var(--abu); padding: 18px; }
+td.aksi { display: flex; gap: 6px; }
+td.aksi form { margin: 0; }
+td.aksi button { padding: 6px 10px; }
