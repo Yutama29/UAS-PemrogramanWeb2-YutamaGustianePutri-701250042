@@ -1,4 +1,6 @@
 <?php
+ini_set('display_errors', 1);
+error_reporting(E_LL);
 // ==========================================
 // index.php
 // Halaman utama: form input dan tabel output.
